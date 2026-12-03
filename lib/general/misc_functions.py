@@ -1,11 +1,37 @@
-from bs4 import BeautifulSoup
 import datetime as dt
 import matplotlib.dates as mdates
-import matplotlib.ticker as mticker
+from matplotlib.ticker import Formatter
 import numpy as np
 import pandas as pd
 import requests
 from scipy.interpolate import interp1d
+
+
+class EphemerisFormatter(Formatter):
+    """
+    This class allows you to add dynamic Time/MLAT/MLT ticks on your plots.
+    """
+    def __init__(self,ead,spacecraft,fmt=None):
+        self.mlat = ead[f'ts{spacecraft}_ead_mlat']
+        self.mlt = ead[f'ts{spacecraft}_ead_mlt']
+        self.utc = ead['UTC']
+        self.fmt = fmt
+
+    def __call__(self, xtick, pos=None):
+        t = mdates.num2date(xtick) # datetime object
+        t_utc = (t - dt.datetime(1970,1,1,tzinfo=dt.UTC)).total_seconds()    
+        mlt = interpolate_mlt(self.utc, self.mlt, t_utc)
+        mlat = interpolate_mlat(self.utc, self.mlat, t_utc)
+        if self.fmt is None:
+            self.fmt = "%H:%M:%S"
+        
+        return "%s\n%.2f\n%.2f" % (
+            t.strftime(self.fmt),
+            mlat,
+            mlt
+        )
+        
+
 
 def check_file_version(year,month,day,spacecraft,level,instrument):
     if instrument.lower() == 'magic':

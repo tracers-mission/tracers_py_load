@@ -114,17 +114,17 @@ class EADload(getTime):
     def __init__(self,t0,tf,spacecraft):
         super().__init__(t0=t0,tf=tf,spacecraft=spacecraft)
         self.spacecraft=spacecraft
-    def read_data(self,params=None,local_dir=None,quiet=None,username=None,password=None):
+    def read_data(self,params=None,ead_kind='def',local_dir=None,quiet=False,username=None,password=None):
         """
         Optional inputs:
         params: list of named parameters to load from EAD file
+        ead_kind: 'def' or 'pred' for definitive or predictive. definitive is default.
         local_dir: local path to store / search for EAD files
         quiet: default False. if True, will suppress printing file name that is being loaded
         username & password: required inputs if you wish to pull from team portal
         ** 2026-04-15: currently, EAD files are only available on the team portal, not public facing! **
         """
-        if quiet is None:
-            quiet = False
+
         files2load = []
         for d in range(len(self.date_list)):
             ds = self.date_list[d]
@@ -152,7 +152,7 @@ class EADload(getTime):
             else:
                 date_dir = local_dir
 
-            f2find = f'{date_dir}/ts{self.spacecraft}_def_ead**{date_string}**.cdf'
+            f2find = f'{date_dir}/ts{self.spacecraft}_{ead_kind}_ead**{date_string}**.cdf'
             out = os.popen(f'ls -rt {f2find}').read()
             ead_local_files = out.split('\n')[0:-1]
             
