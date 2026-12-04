@@ -16,7 +16,7 @@ def _read_efi_l2_eac(file, start, end):
 
     ddict = {}
     ddict['Epoch'] = cdf['Epoch'][start_ind_ts:end_ind_ts]
-    ddict[f'{sc}_l2_eac'] = cdf[f'{sc}_l2_eac_TSCS'][start_ind_ts:end_ind_ts,:]
+    ddict[f'{sc}_l2_eac'] = cdf[f'{sc}_l2_eac_tscs'][start_ind_ts:end_ind_ts,:]
 
     ddict['Frequency'] = cdf['Frequency']
     ddict[f'{sc}_l2_eac_packet_start'] = cdf[f'{sc}_l2_eac_packet_start'][start_ind_spec:end_ind_spec]
