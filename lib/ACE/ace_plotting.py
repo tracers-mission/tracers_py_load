@@ -256,7 +256,7 @@ def plot_ace_l2(ace_dict,anode=None,anode_sum = None,ax=None,cmap=None,echannel=
 
 def plot_ace_l3(ace_dict,ax=None,cmap=None,echannel=None,energy_avg=None,energy_bins2avg=None,energy_sum=None,\
                 pa=None,pa_avg=None,pa_bins2avg=None,pa_bins2sum=None,pa_sum=None,\
-            time_res=None,title=None,units=None,zlim=None,):
+                time_res=None,title=None,units=None,zlim=None,):
     """
     This function plots ACE L3 data loaded by the ACE_L3 class or read_ace_l3_files function. 
     
@@ -543,8 +543,8 @@ def plot_ace_l3(ace_dict,ax=None,cmap=None,echannel=None,energy_avg=None,energy_
     
     im = ax.pcolormesh(xx, yy, particle_data_new.T, cmap=cmap,shading='nearest',\
                   norm=colors.LogNorm(vmin=0.9*min_c,vmax=1.1*max_c))
-    #cbax = ax.inset_axes([1.01,0,0.03,1],transform=ax.transAxes)
-    #cb = plt.colorbar(im, cax=cbax, label=zlabel)
+    cbax = ax.inset_axes([1.01,0,0.03,1],transform=ax.transAxes)
+    cb = plt.colorbar(im, cax=cbax, label=zlabel)
     ax.set_xlim([ace_dict['start_time'], ace_dict['end_time']])
     ax.set_ylabel(ylabel)
     ax.set_yscale(yscale)
