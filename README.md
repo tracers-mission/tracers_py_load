@@ -5,6 +5,15 @@ The structure of this repository is relatively simple. Within the "lib" folder, 
 
 Questions? Email sarah-a-henderson@uiowa.edu
 
+## General Mission Configuration
+TRACERS comprises two spacecraft in a string of pearl pattern in low-Earth orbit at 590 km, completing orbits every 90 minutes. The spacecraft along-track separation varies from 10 s to 200 s throughout the mission. In the current configuration, TRACERS-2 leads TRACERS-1 [(Miles et al., 2025)](https://link.springer.com/article/10.1007/s11214-025-01184-4). The spacecraft operate in two primary modes: Back Orbit (BOR) and Region of Interest (ROI). ROI periods cover the magnetospheric cusps and are collected at high-cadence, while BOR comprises the majority of the spacecraft's orbit and is collected at a downsampled, lower cadence. Due to an anomaly at the start of mission [(Miles et al., 2026)](https://link.springer.com/article/10.1007/s11214-026-01349-9), TRACERS operates in the southern hemisphere, with TRACERS-1 powering on for short periods during our ROIs. TRACERS-2 operates throughout the entire orbit with ROIs triggered in the southern hemisphere and over northern hemisphere ground-based assets. 
+
+**TLDR; TRACERS-2 has full temporal coverage, TRACERS-1 does not.**
+
+![Outline of orbital configuration from (Miles et al., 2026).](https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs11214-026-01349-9/MediaObjects/11214_2026_1349_Fig1_HTML.jpg?as=webp)
+Figure 1 from Miles et al. (2026) outlining TRACERS configuration.
+
+
 ## Instruments
 ### ACE
 The Analyzer for Cusp Electrons (ACE) is an electrostatic analyzer with a field of view of 210 x 7 degrees that can measure electrons with energies spanning 20 - 13,500 eV [(Halekas et al., 2025)](https://link.springer.com/article/10.1007/s11214-025-01147-9). Within the region of interest (ROI), ACE operates at a cadence of 50 ms. In back orbit (BOR), this sampling is reduced to 6.4 s.
